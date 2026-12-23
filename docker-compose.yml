@@ -26,3 +26,7 @@ services:
 networks:
   webnet:
     driver: bridge
+    ipam:
+      config:
+        # Pinned so host-level container egress controls remain in place across rebuilds.
+        - subnet: 172.19.0.0/16
