@@ -12,7 +12,6 @@ def get_db_connection():
 
 def init_db():
     with get_db_connection() as conn:
-        conn.execute("DROP TABLE IF EXISTS challenges")
         conn.execute('''
             CREATE TABLE IF NOT EXISTS challenges (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -20,7 +19,6 @@ def init_db():
                 challenge TEXT NOT NULL
             )
         ''')
-        conn.execute("DROP TABLE IF EXISTS pubkeys")
         conn.execute('''
             CREATE TABLE IF NOT EXISTS pubkeys (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,

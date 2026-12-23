@@ -12,6 +12,7 @@ from lab_service.lab2 import lab2_bp
 from lab_service.lab3 import lab3_bp
 
 app = Flask(__name__)
+app.config["MAX_CONTENT_LENGTH"] = 1024 * 1024
 
 # Load Environment Variables
 load_dotenv()
@@ -35,4 +36,6 @@ def inject_context():
     return {'labs_info': labs_info}
 
 if __name__ == '__main__':
-    app.run(host="0.0.0.0", port=int(os.getenv("PORT")), debug=(os.getenv("DEBUG").strip().lower() == "true"))
+    # Never expose the Werkzeug interactive debugger on a public deployment.
+    # Use `flask --app app run --debug` only for local development.
+    app.run(host="0.0.0.0", port=int(os.getenv("PORT", "5000")), debug=False)

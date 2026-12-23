@@ -16,20 +16,21 @@ async function search_user() {
     }
     const apiResult = await apiSearchUserResp.json();
     const resultDiv = document.getElementById('result');
-    resultDiv.innerHTML = ''; // Clear previous results
-
+    resultDiv.replaceChildren();
     // Check if the result is an array (list)
     if (apiResult.length === 0) {
-        resultDiv.innerHTML = '<p>No results found.</p>';
+        const noResult = document.createElement('p');
+        noResult.textContent = 'No results found.';
+        resultDiv.appendChild(noResult);
     }
     else {
         apiResult.forEach(item => {
             // For each item in the list, create a div and add it to the result
             const itemDiv = document.createElement('div');
             itemDiv.classList.add('item');
-            itemDiv.innerHTML = `
-                <p>${item.username}</p>
-            `;
+            const username = document.createElement('p');
+            username.textContent = item.username;
+            itemDiv.appendChild(username);
             resultDiv.appendChild(itemDiv);
         });
     }
